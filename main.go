@@ -11,6 +11,7 @@ import (
 	"github.com/candy12t/go-deepl"
 )
 
+// Supported target languages (As of Jan 2026)
 var supportedTargetLangs = map[string]string{
 	"ACE": "Acehnese", "AF": "Afrikaans", "AN": "Aragonese", "AR": "Arabic",
 	"AS": "Assamese", "AY": "Aymara", "AZ": "Azerbaijani", "BA": "Bashkir",
@@ -144,8 +145,10 @@ func readJSON(path string) (map[string]string, error) {
 		return nil, err
 	}
 	var res map[string]string
-	err = json.Unmarshal(b, &res)
-	return res, err
+	if err := json.Unmarshal(b, &res); err != nil {
+		return nil, err
+	}
+	return res, nil
 }
 
 func saveJSON(path string, data map[string]string) error {
